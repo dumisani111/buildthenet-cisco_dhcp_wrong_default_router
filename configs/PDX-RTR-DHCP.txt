@@ -1,0 +1,20 @@
+Current configuration : 1842 bytes
+version 15.0
+service timestamps debug datetime msec
+service timestamps log datetime msec
+hostname PDX-RTR-DHCP
+!
+interface Gi0/0
+ no shutdown
+ ip address 192.168.156.1 255.255.255.0
+!
+interface Gi0/1
+ no shutdown
+ ip address 10.0.0.1 255.255.255.252
+!
+ip dhcp pool BRANCH_POOL
+ network 192.168.156.0 255.255.255.0
+ default-router 192.168.156.1
+ dns-server 8.8.8.8
+ lease 1
+end
